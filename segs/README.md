@@ -1,17 +1,17 @@
-Toelichting fabriceren SEGS.
+Explanation for producing SEGS.
 
-Uitgangspunt van de bestanden zijn de bestanden kwb-2022 nw en de bestanden genaamd arbeidsplaatsen18-40 en inwoners18-40 voor elk van de deelgebieden Noord, Oost, West en Zuid. 
-In de kwb-2022 is voor elke buurt, wijk en gemeente de verdeling van inwoners over inkomensgroepen, de stedelijkheidsgraad, het aantal inwoners, daaruit af te leiden het aantal beroepsbevolking. 
-De uiteindelijke totale database is te vinden in het bestand Alle_Zones_2030_2040.
-De beroepsbevolking 2018 (of in dit geval 2022) is te halen uit de kwb-2020-nw (kwb staat voor kengetallen wijk en buurt). Voor het  arbeidsplaatsen voor 2018,2030 en 2040 en beroepsbevolking voor 2030 en 2040, moeten we de getallen die we hebben vanuit het NRM voor de deelgebieden vertalen naar de Wijken en Buurten. Dat doen we via de ID; ID staat voor een Zone in het NRM voor het betreffende deelgebied. 
-We kijken in welke NRM-zone de centroïde van een (IKOB-)buurt ligt. Soms liggen er meerdere buurtcentroïde binnen een NRM-zone. De arbeidsplaatsen worden dan evenredig verdeeld over de betreffende buurten. Maar soms liggen er geen buurtcentroïdes binnen een NRM-zone. Dan kijken we in welke IKOB-buurt de centroïde van de NRM-zone ligt. De arbeidsplaatsen van die NRM-zone worden dan toegevoegd aan het aantal arbeidsplaatsen in de buurt, waarbinnen de NRM-centroïde valt. 
-De verdeling van de arbeidsplaatsen over de inkomensgroepen, gebeurt via de toedeling in het bestand: Ralph_Sahar_CBS_buurten_met_banen_naar_opleidingsniveau (Ralph en Sahar (gemeente Amsterdam)  hebben voor heel Nederland de verdeling van arbeidsplaatsen naar opleidingsniveau bepaald voor 2016 op grond van de LISA-gegevens van dat jaar (recentere LISA-gegevens zijn erg kostbaar).
-Voor het aantal inwoners en beroepsbevolking hebben we de gegevens van 2022 uit de Kengetallen voor wijken en buurten. Voor toekomstige jaren nemen we in principe de verhouding in toe- of afname van inwoners in 2030 en 2040 ten opzichte van 2018. Als er echter een nieuwe woonwijk wordt gebouwd, nemen we de aantallen van de nieuwe woonwijk.
-Op die manier weten we van alle wijken en buurten de inwoners, beroepsbevolking en arbeidsplaatsen per inkomensgroep. Dat zit in de tabbladen voor Alle_Zones_2030_2040. 
-Om de juiste SEGS w.b. Beroepsbevolking_inkomensklasse en Arbeidsplaatsen_inkomensklasse te bepalen gebruiken we het script Alle IKOB zones koppelen export.py
-Dit bestand maakt deze files voor alle IKOB-zones aan, hierbij maken we gebruik van het bestand Zones_IKOBXX_Def, in mapje IKOBXX, waarbij XX het nummer is van het IKOB-gebied (01 t/m 26).
-Om het Dataomzettingsscript te laten draaien, moet je eerst het bestand Zones_IKOB01_def aanwijzen en het tweede bestand waar hij naar vraagt moet het bestand Buurten_beroepsbevolking aangewezen worden. Nu maakt dit script voor alle IKOB-gebieden en voor alle jaren de bestanden Arbeidsplaatsen_inkomensgroep en Beroepsbevolking_inkomensgroep aan.
-Dat bestand ziet er als volgt uit:
+The starting point for the files are the files `kwb-2022 nw.xlsx` and the files named `arbeidsplaatsen18-40.xlsx` and `inwoners18-40.xlsx` for each of the subareas North, East, West and South. 
+In kwb-2022, for each neighborhood, district and municipality, the distribution of residents over income groups, the degree of urbanization, the number of residents, and from that the number of the labor force can be derived. 
+The final total database can be found in the file Alle_Zones_2030_2040.
+The labor force in 2018 (or in this case 2022) can be taken from kwb-2020-nw (kwb stands for neighborhood and district key figures, or in dutch: kengetallen wijk en buurt). For jobs for 2018, 2030 and 2040 and labor force for 2030 and 2040, we must translate the figures we have from the NRM for the subareas to the districts and neighborhoods. We do that via the ID; ID stands for a Zone in the NRM for the relevant subarea. 
+We look at which NRM zone the centroid of an (IKOB) neighborhood falls in. Sometimes multiple neighborhood centroids lie within an NRM zone. The jobs are then distributed proportionally across the relevant neighborhoods. But sometimes no neighborhood centroids lie within an NRM zone. Then we look at which IKOB neighborhood the centroid of the NRM zone falls in. The jobs of that NRM zone are then added to the number of jobs in the neighborhood in which the NRM centroid falls. 
+The distribution of jobs over income groups is done via the allocation in the file: Ralph_Sahar_CBS_buurten_met_banen_naar_opleidingsniveau (Ralph and Sahar (Municipality of Amsterdam) have determined for all of the Netherlands the distribution of jobs by education level for 2016 based on LISA data from that year (more recent LISA data is very expensive).
+For the number of residents and labor force we use the 2022 data from the Key Figures for Neighborhoods and Districts. For future years we in principle take the ratio of increase or decrease in residents in 2030 and 2040 compared to 2018. If, however, a new residential area is built, we take the numbers of the new residential area.
+That way we know, for all districts and neighborhoods, the residents, labor force and jobs per income group. This is in the tabs for Alle_Zones_2030_2040. 
+To determine the correct SEGS regarding Beroepsbevolking_inkomensklasse and Arbeidsplaatsen_inkomensklasse we use the script Alle IKOB zones koppelen export.py
+This file creates these files for all IKOB zones, using the file Zones_IKOBXX_Def, in the IKOBXX folder, where XX is the number of the IKOB area (01 to 26).
+To run the data conversion script, you first need to select the file Zones_IKOB01_def and the second file it asks for should be the file Buurten_beroepsbevolking. It then creates for all IKOB areas and for all years the files Arbeidsplaatsen_inkomensgroep and Beroepsbevolking_inkomensgroep.
+That file looks as follows:
  
 Zone,Arb_2018_laag,Arb_2018_middellaag,Arb_2018_middelhoog,Arb_2018_hoog
 1,715,1060,1202,1277
@@ -25,4 +25,3 @@ Zone,Arb_2018_laag,Arb_2018_middellaag,Arb_2018_middelhoog,Arb_2018_hoog
 .
 .
 etc.
-Dus het is van belang om in het dataformat een verandering aan te brengen, waardoor als eerste getal het zonenummer wordt ingelezen.
