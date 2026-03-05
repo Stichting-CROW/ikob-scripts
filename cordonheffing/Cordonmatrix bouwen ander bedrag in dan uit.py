@@ -26,7 +26,7 @@ Cordon = filedialog.askopenfilename(
 Cordon1 = Cordon.replace(".csv", "")
 Cordonlijst = Routines.csvintlezen(Cordon1, aantal_lege_regels=0)
 print(Cordonlijst)
-Cordonbedragin = input("Wat is het inkomemd cordonbedrag in eurocenten")
+Cordonbedragin = input("Wat is het inkomend cordonbedrag in eurocenten")
 Cordonbedraguit = input("Wat is het cordonbedrag voor inwoners")
 n = len(Cordonlijst)
 Cordonmatrix = np.zeros((n, n))
