@@ -108,5 +108,5 @@ for i in range(1, 27):
             ]
         ]
         selected_columns_arb = np.round(selected_columns_arb).astype(int)
-        selected_columns_BB.to_csv(BBoutnaam, index=False)
-        selected_columns_arb.to_csv(Arboutnaam, index=False)
+        np.savetxt(BBoutnaam, selected_columns_BB, fmt="%d", delimiter=",")
+        np.savetxt(Arboutnaam, selected_columns_arb, fmt="%d", delimiter=",")

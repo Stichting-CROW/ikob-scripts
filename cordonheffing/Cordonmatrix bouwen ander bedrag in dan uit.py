@@ -1,6 +1,5 @@
 import csv
 import os
-import Routines
 import numpy as np
 from tkinter import filedialog
 
@@ -8,7 +7,7 @@ from tkinter import filedialog
 def inlezenfile(filenaam, aantal_lege_regels=0):
     uitvoerlijst = []
     with open(filenaam, "r") as csvfile:
-        reader = csv.reader(csvfile, delimiter=";")
+        reader = csv.reader(csvfile, delimiter=",")
         for i in range(aantal_lege_regels):
             next(reader)
         for row in reader:
@@ -21,13 +20,13 @@ def inlezenfile(filenaam, aantal_lege_regels=0):
 
 
 Cordon = filedialog.askopenfilename(
-    title="Selecteer de file met de cordonzones (0 als de zone buitenhet cordon ligt, 1 als hij erbuiten ligt)"
+    title="Selecteer de file met de cordonzones (0 als de zone buiten het cordon ligt, 1 als hij erbuiten ligt)"
 )
-Cordon1 = Cordon.replace(".csv", "")
-Cordonlijst = Routines.csvintlezen(Cordon1, aantal_lege_regels=0)
+
+Cordonlijst = inlezenfile(Cordon)[0]
 print(Cordonlijst)
-Cordonbedragin = input("Wat is het inkomend cordonbedrag in eurocenten")
-Cordonbedraguit = input("Wat is het cordonbedrag voor inwoners")
+Cordonbedragin = input("Wat is het inkomend cordonbedrag in eurocenten ")
+Cordonbedraguit = input("Wat is het cordonbedrag voor inwoners ")
 n = len(Cordonlijst)
 Cordonmatrix = np.zeros((n, n))
 for i in range(len(Cordonlijst)):
@@ -43,4 +42,4 @@ filename = filename.replace("Cordon", "Cordonbeidekanten")
 filename = filename.replace("XX", Cordonbedragin)
 filename = filename.replace("YY", Cordonbedraguit)
 fileout = os.path.join(f"{filename}")
-Routines.csvwegschrijven(Cordonmatrix, fileout)
+np.savetxt(fileout, Cordonmatrix, fmt="%d", delimiter=",")
