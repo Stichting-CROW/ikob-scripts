@@ -1,6 +1,6 @@
 Explanation for producing SEGS.
 
-All data is located in the 'Databronnen SEGS' directory.
+All data needed to generate the SEGS data is located in the 'Databronnen SEGS' directory.
 The starting point for the files are the files 'kwb-2022 nw.xlsx' and the files named 'arbeidsplaatsen18-40.xlsx' and 'inwoners18-40.xlsx' for each of the subareas Noord, Oost, West and Zuid. 
 In 'kwb-2022 nw.xlsx', for each neighborhood, district and municipality, the distribution of residents over income groups, the degree of urbanization, the number of residents, and from that the number of the labor force can be derived. 
 
@@ -29,3 +29,5 @@ Zone,Arb_2018_laag,Arb_2018_middellaag,Arb_2018_middelhoog,Arb_2018_hoog
 .
 .
 etc.
+
+In `Databronnen SEGS compleet` you can find the all data sources for generating the SEGS data as well as the SEGS data itself.
